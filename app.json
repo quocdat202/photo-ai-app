@@ -1,30 +1,60 @@
 {
   "expo": {
-    "name": "photo-ai-app",
+    "name": "Photo AI",
     "slug": "photo-ai-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
     "newArchEnabled": true,
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#0A1128"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.photoaiapp.photoai",
+      "buildNumber": "1",
+      "usesAppleSignIn": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Photo AI needs camera access to take photos for editing.",
+        "NSPhotoLibraryUsageDescription": "Photo AI needs gallery access to select photos for editing.",
+        "NSPhotoLibraryAddUsageDescription": "Photo AI needs permission to save edited photos."
+      }
     },
     "android": {
+      "package": "com.photoaiapp.photoai",
+      "versionCode": 1,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#0A1128"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "permissions": [
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-apple-authentication",
+      [
+        "@react-native-google-signin/google-signin",
+        {
+          "iosUrlScheme": "com.googleusercontent.apps.171615986087-a2ei9vbhctghqe19iaoq1np44m48micl"
+        }
+      ],
+      "expo-image-picker",
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Allow Photo AI to save edited images."
+        }
+      ]
+    ]
   }
 }

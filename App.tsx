@@ -1,20 +1,30 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import "./src/global.css";
+import { useEffect } from "react";
+import { NavigationContainer } from "@react-navigation/native";
+import { StatusBar } from "expo-status-bar";
+import RootNavigator from "./src/navigation/RootNavigator";
+import { initAuthListener } from "./src/services/auth";
+import { initRevenueCat } from "./src/services/revenueCat";
+import { useAuthStore } from "./src/stores/useAuthStore";
 
 export default function App() {
+  const user = useAuthStore((s) => s.user);
+
+  useEffect(() => {
+    initAuthListener();
+  }, []);
+
+  // Init RevenueCat after user is authenticated
+  useEffect(() => {
+    if (user) {
+      initRevenueCat(user.id);
+    }
+  }, [user]);
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <NavigationContainer>
+      <StatusBar style="light" />
+      <RootNavigator />
+    </NavigationContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
